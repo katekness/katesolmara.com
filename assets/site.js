@@ -47,7 +47,7 @@ document.addEventListener('click',function(e){
 // Song log
 (function(){
   var el=document.getElementById('songs'),d=window.SONGLOG;if(!el||!d)return;
-  var label={vote:'in the vote',ready:'written · ready to record',recording:'in the studio',recorded:'recorded · coming soon',released:'out now'};
+  var label={vote:'in the vault',ready:'written · ready to record',recording:'in the studio',recorded:'recorded · coming soon',released:'out now'};
   function money(n){return '$'+Number(n).toLocaleString('en-US')}
   var h='';
   if(d.fund){var f=d.fund,pct=Math.min(100,Math.round(f.raised/f.goal*100));
