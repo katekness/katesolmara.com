@@ -72,3 +72,39 @@ document.addEventListener('click',function(e){
   els.forEach(function(el,i){if(el.getBoundingClientRect().top<vh)return;el.classList.add('reveal');el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
   setTimeout(function(){document.querySelectorAll('.reveal:not(.in)').forEach(function(el){if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')})},2500);
 })();
+
+// Gentle Solmara Circle slide-in: once per visitor, after real interest, never on pages that already have the form
+(function(){
+  var p=location.pathname;
+  if(!(p==='/'||p==='/index.html'||/^\/streaming/.test(p)))return;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  if(get('circle_joined'))return;
+  var snooze=+get('circle_nudge_hidden')||0;
+  if(Date.now()-snooze<1000*60*60*24*30)return;
+  var shown=false,el;
+  function close(){if(!el)return;el.classList.remove('on');set('circle_nudge_hidden',String(Date.now()));setTimeout(function(){el&&el.remove()},500)}
+  function show(){
+    if(shown)return;shown=true;
+    var form=document.getElementById('circle');
+    if(form){var r=form.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)return}
+    el=document.createElement('aside');el.className='nudge';el.setAttribute('aria-label','Join the Solmara Circle');
+    el.innerHTML='<button class="nudge-x" type="button" aria-label="Close">&times;</button><h3>Come closer.</h3><p>The Solmara Circle hears new songs first, gets voice memos from the vault, and votes on what I record next.</p><a class="btn solid" href="/circle/?from=nudge">Join the Circle</a>';
+    document.body.appendChild(el);
+    el.querySelector('.nudge-x').addEventListener('click',close);
+    el.querySelector('a').addEventListener('click',function(){set('circle_nudge_hidden',String(Date.now()))});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+    requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add('on')})});
+  }
+  var timer=setTimeout(show,25000);
+  addEventListener('scroll',function onS(){
+    var h=document.documentElement;
+    if((h.scrollTop+innerHeight)/h.scrollHeight>0.55){clearTimeout(timer);removeEventListener('scroll',onS);show()}
+  },{passive:true});
+})();
+
+// Remember who has joined so we never nudge them again
+addEventListener('message',function(e){
+  if(typeof e.data!=='string'||e.data.indexOf('Tally.FormSubmitted')<0)return;
+  try{var d=JSON.parse(e.data);if(d.payload&&d.payload.formId==='8NqzXA')localStorage.setItem('circle_joined','1')}catch(err){}
+});

@@ -355,3 +355,20 @@ footer{font-size:16px}
 .hello h2{font-size:clamp(40px,6vw,62px);font-style:italic;font-weight:400;margin:0 0 18px}
 .hello p{font-size:18px;line-height:1.6;margin:0 auto 30px;max-width:520px;opacity:.88}
 @media (max-width:720px){.hello{padding:56px 0 48px}.hello p{font-size:17px}}
+
+/* Instant join on /links */
+.lp-join{text-align:left;background:var(--night-2);border:1px solid var(--rose);border-radius:14px;padding:22px 22px 4px;margin:0 0 22px;animation:rise .6s both}
+.lp-join-h{font-family:var(--display);font-size:28px;line-height:1.1;margin:0}
+.lp-join-s{color:var(--cream-dim);font-size:16px;margin:8px 0 6px}
+.lp-join .tally{height:300px}
+
+/* Gentle Circle slide-in */
+.nudge{position:fixed;right:20px;bottom:20px;z-index:40;width:min(360px,calc(100vw - 32px));background:var(--night-2);border:1px solid var(--cream-faint);border-radius:14px;padding:20px 20px 18px;box-shadow:0 24px 60px -20px rgba(0,0,0,.8);transform:translateY(24px);opacity:0;transition:transform .45s ease,opacity .45s ease;pointer-events:none}
+.nudge.on{transform:none;opacity:1;pointer-events:auto}
+.nudge h3{font-size:26px;margin:0 28px 8px 0}
+.nudge p{color:var(--cream-dim);font-size:15px;margin:0 0 16px;line-height:1.5}
+.nudge .btn{width:100%;justify-content:center}
+.nudge-x{position:absolute;top:10px;right:10px;background:none;border:0;color:var(--cream-dim);font-size:22px;line-height:1;padding:6px 8px;cursor:pointer}
+.nudge-x:hover{color:var(--cream)}
+@media (max-width:560px){.nudge{right:16px;left:16px;bottom:16px;width:auto}}
+@media (prefers-reduced-motion:reduce){.nudge{transition:none}}
